@@ -7,6 +7,6 @@ class TimeManager:
 
     def __init__(self):
         self.td = TimeDimension()
-        print("Time Manager Engine created a TimeManager")
+        print("Time Manager Engine created a TimeDimension")
 
 

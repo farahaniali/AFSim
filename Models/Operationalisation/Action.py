@@ -13,6 +13,6 @@ class ActionType(Enum):
 class Action:
     type: ActionType
     action_string: string
-
-    def run_action(self):
-        return exec(self.action_string)
+    #
+    # def run_action(self):
+    #     return exec(self.action_string)

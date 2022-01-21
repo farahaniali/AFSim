@@ -2,8 +2,6 @@ import Field
 
 
 class AttributeValueTuple:
-    attribute: Field
-    value: Field
 
     def __init__(self):
         self.list = []
