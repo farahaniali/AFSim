@@ -10,8 +10,9 @@ from ShoppingSystem.Configs import FRBuildConfig
 
 class EnvironmentModel:
 
-    def __init__(self, intensity):
-        self.res_gen = ResourceGenerator(intensity)
+    def __init__(self):
+        self.intensity = 3.4
+        self.res_gen = ResourceGenerator(self.intensity)
         self.name = None
         self.fr_builder: FRBuilder
         self.resource_titles = []
@@ -34,6 +35,7 @@ class EnvironmentModel:
 
     def prepare_stakeholder_title(self, label_count):
         labels = self.res_gen.generate_labels(label_count)
+        self.stakeholder_pool = labels
         return labels
 
     def fill_stakeholder_pool(self, list):

@@ -1,6 +1,17 @@
 # from SimulationEngine.TimeManager import TimeManager
 
-import ShoppingSystem.ShoppingEngine
+# import ShoppingSystem.ShoppingEngine
+import msvcrt
+import sys
+import threading
+import time
+
+import select
+
+import GUI.FRWidget
+import GUI.ResourceWidget
+import GUI.MainWidget
+import ShoppingSystem.CustomerBasedShoppingEngine
 from ShoppingSystem.EnvironmentModel import EnvironmentModel
 from ShoppingSystem.MyUtil import Util
 
@@ -23,43 +34,82 @@ from ShoppingSystem.MyUtil import Util
 # exec("if x==10: result = True")
 # print(result)
 
-class generator:
-    def __init__(self, a):
-        self.a = a
-        self.i = 0
-
-    def __next__(self):
-        if self.i > self.a:
-            raise StopIteration()
-        j = self.i
-        self.i += 1
-        return j
-
-
-# Generator Function
-def generator(a):
-    for i in range(a):
-        yield i
-
-
-def test():
-    rp = EnvironmentModel()
-    lb = rp.prepare_resource_title(100)
-    res = rp.create_resource(1000, rp.resource_titles, 0, 100, 3.4)
-
-    sum = 0
-    for j in range(1):
-        res2 = Util.create_poisson_dist(1000, 0.5)
-        for i in res2:
-            sum = sum + i
-
-    print(sum / 1000)
-
-
+# class generator:
+#     def __init__(self, a):
+#         self.a = a
+#         self.i = 0
+#
+#     def __next__(self):
+#         if self.i > self.a:
+#             raise StopIteration()
+#         j = self.i
+#         self.i += 1
+#         return j
+#
+#
+# # Generator Function
+# def generator(a):
+#     for i in range(a):
+#         yield i
+#
+#
+# def test():
+#     rp = EnvironmentModel()
+#     lb = rp.prepare_resource_title(100)
+#     res = rp.create_resource(1000, rp.resource_titles, 0, 100, 3.4)
+#
+#     sum = 0
+#     for j in range(1):
+#         res2 = Util.create_poisson_dist(1000, 0.5)
+#         for i in res2:
+#             sum = sum + i
+#
+#     print(sum / 1000)
 
 
-shopping_engine = ShoppingSystem.ShoppingEngine.ShoppingEngine()
-shopping_engine.tick()
+# shopping_engine = ShoppingSystem.CustomerBasedShoppingEngine.CustomerBasedShoppingEngine()
+# # res_wdgt = GUI.Widgets.ResourceWidget()
+
+number =10
+
+def start_shoppping_engine(sim_statistics_dict, sim_environment):
+    shopping_engine = ShoppingSystem.CustomerBasedShoppingEngine.CustomerBasedShoppingEngine(sim_statistics_dict,
+                                                                                             sim_environment)
+
+    while True:
+        val = input()
+        print(list)
+        if val == "q":
+            sys.exit(0)
+        for i in range(number):
+            shopping_engine.simulation_tick(val)
+            time.sleep(0.02)
+
+
+
+
+def start_gui(sim_statistics, sim_environment):
+    time.sleep(0)
+    fr_wdgt = GUI.FRWidget.FRWidget(sim_statistics, sim_environment)
+    rs_wdgt = GUI.ResourceWidget.ResourceWidget(sim_statistics, sim_environment)
+    mn_widget = GUI.MainWidget.MainWidget(sim_statistics, sim_environment)
+    print(statistics_data)
+    fr_wdgt.run()
+    rs_wdgt.run()
+    mn_widget.run()
+
+
+statistics_data = []
+environment = EnvironmentModel()
+
+t = threading.Thread(target=lambda: start_shoppping_engine(statistics_data, environment))
+t2 = threading.Thread(target=lambda: start_gui(statistics_data, environment))
+t.start()
+t2.start()
+
+# shopping_engine = ShoppingSystem.ShoppingEngine.ShoppingEngine()
+# shopping_engine.tick()
+
 
 # if __name__ == "__main__":
 

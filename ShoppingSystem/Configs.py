@@ -14,11 +14,13 @@ class FRBuildConfig:
     or_to_and_ratio = 0.5
     num_layers = 4
     fr_amount = 50
+    avg_st_per_fr = 3
 
 
 
     def __init__(self):
         self.resources = []
+        self.stakeholders = []
         self.time = 0
         self.resource_output_offset = 1
         self.identical_in_out = True
@@ -26,6 +28,10 @@ class FRBuildConfig:
 
     def set_resource_output_offset(self, offset):
         self.resource_output_offset = offset
+        return self
+
+    def set_stakeholder_pool(self, stakeholders):
+        self.stakeholders = stakeholders
         return self
 
     def set_res_fr_connection_style(self, style):
@@ -42,6 +48,10 @@ class FRBuildConfig:
 
     def set_time(self,time):
         self.time = time
+        return self
+
+    def set_st_per_fr(self, st_per_fr):
+        self.avg_st_per_fr = st_per_fr
         return self
 
     def set_avg_num_restitels(self, avg_num_of_restitle):

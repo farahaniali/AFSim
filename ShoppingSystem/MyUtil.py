@@ -222,4 +222,58 @@ class Plotter():
 
         plt.show()
 
+    @classmethod
+    def plot_adaptation(cls, plot_data):
+        plt1 = plt.subplot(2, 2, 1)
+        plt2 = plt.subplot(2, 2, 2)
+        plt3 = plt.subplot(2, 2, 3)
+        plt4 = plt.subplot(2, 2, 4)
+        i = 0
+        ids = []
+        num_resource_conflicts = []
+        num_conflicting_frs = []
+        num_decisions = []
+        num_successful_shopping_actions = []
+        num_shopping_actions = []
+        satisfied_weighted_fr=[]
+        num_incoming_res = []
+
+        for d in plot_data:
+            ids.append(i)
+            if d["adaptation_or_not"] == True:
+                num_resource_conflicts.append(d["num_conflicting_items"])
+                num_conflicting_frs.append(d["num_conflicting_frs"])
+                num_decisions.append((d["num_decisions"]))
+                satisfied_weighted_fr.append((d["satisfied_weighted_fr"]))
+            else:
+                num_resource_conflicts.append(0)
+                num_conflicting_frs.append(0)
+                num_decisions.append(0)
+                satisfied_weighted_fr.append(0)
+
+
+            num_successful_shopping_actions.append((d["num_successful_shopping_actions"]))
+            num_incoming_res.append((d["incoming_res"]))
+
+            i += 1
+
+        # plt.plot(ids,resource_conflicts)
+
+        plt1.plot(ids, num_incoming_res, label="num_incoming_res")
+        plt1.plot(ids, num_successful_shopping_actions, label="num_successful_shopping_actions")
+        plt1.legend()
+
+        plt2.plot(ids, num_decisions, label="num_decisions")
+        plt2.plot(ids, num_successful_shopping_actions, label="num_successful_shopping_actions")
+        plt2.legend()
+
+        # plt3.plot(ids, shortage, label="Greedy Shortage")
+        plt3.plot(ids, num_successful_shopping_actions, label="num_successful_shopping_actions")
+        plt3.legend()
+
+        plt4.plot(ids, satisfied_weighted_fr, label="satisfied_weighted_fr")
+        plt4.legend()
+
+        plt.show()
+
 
